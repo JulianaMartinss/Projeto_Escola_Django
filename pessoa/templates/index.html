@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Pessoas</title>
+</head>
+<body>
+    <h1>pagina de Pessoas</h1>
+    <p><a href="/">Ir para Home</a></p>
+
+    
+{% block content %}
+<h2>Lista de Pessoas</h2>
+<ul>
+{% for pessoa in pessoas %}
+    <li>
+        {{ pessoa.nome }} ({{ pessoa.idade }} anos) - {{ pessoa.email }}
+        <a href="{% url 'editar_pessoa' pessoa.id %}">✏️ Editar</a>
+        <button onclick="abrirModal({{ pessoa.id }}, '{{ pessoa.nome }}')">🗑️ Deletar</button>
+    </li>
+{% empty %}
+    <li>Nenhuma pessoa cadastrada ainda.</li>
+{% endfor %}
+</ul>
+{% endblock %}
+
+
+<hr>
+<form method="POST" action="{% url 'salvar_pessoa' %}">
+    {% csrf_token %}
+    <input type="text" name="nome" placeholder="Nome" required>
+    <input type="number" name="idade" placeholder="Idade">
+    <input type="email" name="email" placeholder="Email">
+    <input type="text" name="telefone" placeholder="Telefone">
+    <textarea name="endereco" placeholder="Endereço"></textarea>
+    <button type="submit">Salvar</button>
+</form>
+
+<hr>
+    
+</body>
+</html>
